@@ -1,0 +1,19 @@
+# Frontend
+node_modules/
+dist/
+
+# Backend
+target/
+build/
+.gradle/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# OS / secrets
+.DS_Store
+Thumbs.db
+.env
+*.log

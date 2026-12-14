@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: whiteboard
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/whiteboard
+    username: whiteboard
+    password: whiteboard
+
+  jpa:
+    hibernate:
+      # Flyway owns the schema (src/main/resources/db/migration).
+      # Hibernate only checks that entities match it; it never changes tables.
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+server:
+  port: 8080

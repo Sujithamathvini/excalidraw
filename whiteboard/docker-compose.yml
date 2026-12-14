@@ -1,0 +1,35 @@
+# Local services for the whiteboard app.
+# Start:  docker compose up -d
+# Stop:   docker compose down          (data is kept in the pgdata volume)
+# Reset:  docker compose down -v       (deletes all database data)
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: whiteboard-db
+    environment:
+      POSTGRES_DB: whiteboard
+      POSTGRES_USER: whiteboard
+      POSTGRES_PASSWORD: whiteboard
+    ports:
+      - "5432:5432"          # your machine's port : the container's port
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U whiteboard -d whiteboard"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Small web UI to look inside the database: http://localhost:8081
+  # Login: System = PostgreSQL, Server = postgres, User / Password / Database = whiteboard
+  adminer:
+    image: adminer
+    container_name: whiteboard-adminer
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
